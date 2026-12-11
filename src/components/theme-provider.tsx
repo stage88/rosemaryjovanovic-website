@@ -29,8 +29,12 @@ export function ThemeProvider({
 }: ThemeProviderProps) {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window === 'undefined') return defaultTheme;
-    const stored = window.localStorage.getItem(storageKey);
-    return isTheme(stored) ? stored : defaultTheme;
+    try {
+      const stored = window.localStorage.getItem(storageKey);
+      return isTheme(stored) ? stored : defaultTheme;
+    } catch {
+      return defaultTheme;
+    }
   });
 
   const [resolvedTheme, setResolvedTheme] = useState<Resolved>('light');

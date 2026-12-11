@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 180">
+  <g id="shore">
+    <circle cx="1063" cy="80" r="48" fill="#d4a578" opacity=".48"/>
+    <path fill="#9eafa2" opacity=".25" d="M0 93Q230 89 400 93T850 92T1250 93T1600 92V180H0Z"/>
+    <path fill="#a6b8aa" opacity=".42" d="M0 12l102 27 68-4 34 4 117 27 56-5 89 4 50 14 75 6 55 8H0ZM1600 24l-99 16-62 19-56-6-70 17-48 2-96 21h431Z"/>
+    <path fill="#799388" opacity=".45" d="M0 28l80 6 91 14 58 20 41 3 44 14 60 1 18 7 132 6H0ZM1600 39l-44-7-66 23-30-1-31 12-66 13-33 13-80 5h350Z"/>
+    <path fill="#577161" opacity=".6" d="M0 56l78 4 61 13 20-2 79 22 125 15H0ZM1600 77l-66-8-33 13-21-3-25 14-19-1-38 12h202Z"/>
+    <g fill="none" stroke="#758a80" stroke-linecap="round" opacity=".58">
+      <path d="M301 102h240m31-6h137m-40 5h55m-172 3h62m151-10h247m-204 6h60m20-2h85m165-1h108m-95 6h194m-137 7h56m-29 6h186m-124 7h213m-230 6h155M83 117h252m41-7h76m-24 7h65m-337 6h261m111-12h60m15 6h151m-235 5h76m41 1h67m-329 7h176m270-23h76m31-1h104m135 7h116m-332 1h91m-170 9h140m-31 13h67m205 1h189"/>
+      <path d="M0 142q128-5 213 0t235-3m-174 10h70m31 3q108-4 198-1m-56-14h210m-116 8h200m48-3h142m137 4q163-8 280-5t182-2M60 167q75-5 197-1t350-4m57 4h84m38-10q158-3 226 1t244-1m-47 13h153m-713 4h195m22-5h159m325-6h150" opacity=".66"/>
+    </g>
+    <path fill="none" stroke="#fff8e9" stroke-width="2.5" stroke-linecap="round" d="M993 97h145m-131 5h86m-65 6h36m10 0h52m-132 8h102m-87 7h35m12 0h61m-118 6h76m-42 9h59m-97 8h67m-52 7h84m-34 11h79M240 114h100m151-9h98m101 10h96m-55 7h42m366-20h122m23 9h130m-67 20h96"/>
+    <path d="M598 41q10-2 16 6 4-10 16-11M644 23q7 0 11 5 4-6 11-7M641 57q5-1 9 3 3-6 9-6" fill="none" stroke="#566f60" stroke-width="1.5" stroke-linecap="round"/>
+    <path fill="#859a83" d="M0 111q76 8 194 43t255 26H0ZM1600 127q-70 1-136 21t-200 32h336Z"/>
+    <path fill="#586f60" d="M0 130l104 22 52 17 105 11H0ZM1600 150l-44 2-65 15-87 13h196Z"/>
+  </g>
+  <g id="sailboat" transform="translate(741 55)" fill="#687f72">
+    <path d="M0 48q26 3 58-1l-9 8H8ZM28 0v44H5Q21 30 28 0Z"/>
+    <path fill="#829989" d="M31 10v34h22Q41 32 31 10Z"/>
+    <path opacity=".4" d="M1 59h52l-20 3H11zm13 7h27l-5 2H18z"/>
+  </g>
+</svg>

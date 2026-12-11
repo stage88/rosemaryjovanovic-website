@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -6,17 +7,13 @@ export const metadata: Metadata = {
 
 const NotFoundPage = () => {
   return (
-    <>
+    <main className='container section error-page'>
       <h1>Page not found</h1>
-
-      <p>
-        Sorry&nbsp;
-        <span role='img' aria-label='Pensive emoji'>
-          😔
-        </span>
-        &nbsp; we couldn&apos;t find what you were looking for.
-      </p>
-    </>
+      <p>We couldn&rsquo;t find the page you were looking for.</p>
+      <Link className='text-link' href='/'>
+        Return home
+      </Link>
+    </main>
   );
 };
 

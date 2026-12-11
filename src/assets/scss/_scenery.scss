@@ -1,0 +1,277 @@
+// Coordinates inside the scenes are in the original SVG view boxes.
+.scenery {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bay {
+  height: clamp(6rem, 11.25vw, 14rem);
+  opacity: 0.78;
+}
+
+.garden {
+  z-index: -1;
+  height: clamp(19rem, 37.5vw, 42rem);
+
+  svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .lantern {
+    opacity: 0.34;
+  }
+  .moonlight,
+  .fireflies {
+    display: none;
+  }
+  .visitors,
+  .falling-leaf,
+  .ripple,
+  .fireflies use {
+    opacity: 0;
+  }
+  .ripple {
+    fill: none;
+    stroke: #fffbe6;
+    stroke-width: 1.6;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.dark .garden {
+  .garden-landscape {
+    filter: brightness(0.55) saturate(0.8);
+  }
+  .lantern {
+    opacity: 1;
+  }
+  .moonlight {
+    display: block;
+    opacity: 0.44;
+  }
+  .fireflies {
+    display: block;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 36%;
+    transform: translateX(-50%);
+    width: clamp(1.6rem, 4.3vw, 4.75rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f4e9c5;
+    box-shadow:
+      0 0 28px 8px #ffdf9130,
+      0 0 85px 38px #ffd77c12;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garden {
+    .reflections {
+      animation: drift 13s ease-in-out infinite alternate;
+    }
+    .pines {
+      transform-origin: 50% 78%;
+      animation: breeze 9s ease-in-out -3s infinite alternate;
+    }
+    .near-lilies {
+      animation: bob 6s ease-in-out -3s infinite alternate;
+    }
+    .far-lilies {
+      animation: bob 8s ease-in-out -7s infinite alternate-reverse;
+    }
+    .flame {
+      animation: glow 8.5s ease-in-out infinite;
+    }
+    .moonlight {
+      animation: drift 11s ease-in-out -6s infinite alternate-reverse;
+    }
+
+    .visitors {
+      opacity: 1;
+      transition: opacity 1.6s ease;
+    }
+
+    .falling-leaf {
+      animation: fall 43s linear -25s infinite;
+    }
+    // The leaf meets the pond seven seconds into its 43-second cycle.
+    .ripple {
+      animation: spread 43s ease-out -18s infinite;
+    }
+    .distant {
+      animation: spread 23s ease-out -21s infinite;
+    }
+    .fireflies use {
+      animation: float 14s ease-in-out infinite;
+      &:nth-child(even) {
+        animation-direction: reverse;
+      }
+      &:nth-child(2) {
+        animation-duration: 17s;
+        animation-delay: -6s;
+      }
+      &:nth-child(3) {
+        animation-duration: 12s;
+        animation-delay: -3s;
+      }
+      &:nth-child(4) {
+        animation-duration: 19s;
+        animation-delay: -5s;
+      }
+      &:nth-child(5) {
+        animation-duration: 15s;
+        animation-delay: -12s;
+      }
+    }
+    &[data-quiet='true'] .visitors {
+      opacity: 0;
+    }
+  }
+
+  .sailing {
+    animation: sail 68s ease-in-out -32s infinite alternate;
+  }
+  .boat {
+    transform-origin: 770px 107px;
+    animation: rocking 5.5s ease-in-out infinite alternate;
+  }
+
+  // Freeze the exact positions. Only the occasional visitors fade away.
+  .scenery[data-visible='false'] *,
+  .scenery[data-quiet='true'] * {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.36;
+  }
+  32% {
+    opacity: 0.82;
+  }
+  52% {
+    opacity: 0.52;
+  }
+  69% {
+    opacity: 0.74;
+  }
+}
+@keyframes breeze {
+  from {
+    transform: skewX(-0.32deg);
+  }
+  to {
+    transform: skewX(0.38deg);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-9px);
+  }
+  to {
+    transform: translateX(12px);
+  }
+}
+@keyframes bob {
+  from {
+    transform: translate(-1px, -1.5px);
+  }
+  to {
+    transform: translate(2px, 1.5px);
+  }
+}
+@keyframes spread {
+  0% {
+    opacity: 0;
+    transform: scale(0.08);
+  }
+  2% {
+    opacity: 0.5;
+  }
+  14%,
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translate(229px, 328px) rotate(-30deg);
+  }
+  3% {
+    opacity: 0.84;
+  }
+  5% {
+    transform: translate(318px, 363px) rotate(30deg);
+  }
+  9% {
+    transform: translate(342px, 411px) rotate(103deg);
+  }
+  13% {
+    transform: translate(460px, 452px) rotate(175deg);
+  }
+  16.3% {
+    opacity: 0.74;
+    transform: translate(538px, 516px) rotate(158deg);
+  }
+  21%,
+  100% {
+    opacity: 0;
+    transform: translate(545px, 516px) rotate(170deg);
+  }
+}
+@keyframes float {
+  0%,
+  78%,
+  100% {
+    opacity: 0;
+  }
+  0% {
+    transform: translate(-14px, 10px);
+  }
+  28% {
+    opacity: 0.92;
+    transform: translate(7px, -18px);
+  }
+  44% {
+    opacity: 0.34;
+  }
+  56% {
+    opacity: 0.68;
+    transform: translate(23px, -2px);
+  }
+  78%,
+  100% {
+    transform: translate(37px, -23px);
+  }
+}
+@keyframes sail {
+  from {
+    transform: translateX(-255px);
+  }
+  to {
+    transform: translateX(275px);
+  }
+}
+@keyframes rocking {
+  from {
+    transform: translateY(-1px) rotate(-1.7deg);
+  }
+  to {
+    transform: translateY(1.5px) rotate(1.4deg);
+  }
+}

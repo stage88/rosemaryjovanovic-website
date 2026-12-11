@@ -10,7 +10,6 @@ type Props = {
   contactEmail: string;
   linkedInUrl: string;
   twitterUrl: string;
-  facebookUrl: string;
   gtmId: string;
 };
 
@@ -26,7 +25,6 @@ export const siteMetadata = {
   siteImage: '/images/profile-photo-s.jpg',
   linkedInUrl: 'https://au.linkedin.com/in/rosemary-jovanovic-95a02367',
   twitterUrl: 'https://twitter.com/rosiejov',
-  facebookUrl: 'https://www.facebook.com/rosemary.jovanovic',
   gtmId: 'G-DVKEWH6P8L',
 };
 

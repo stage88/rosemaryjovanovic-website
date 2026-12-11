@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -6,10 +7,13 @@ export const metadata: Metadata = {
 
 const AccessDenied = () => {
   return (
-    <>
-      <h1>Access Denied</h1>
-      <p>Please check the URL or return to the homepage.</p>
-    </>
+    <main className='container section error-page'>
+      <h1>Access denied</h1>
+      <p>You don&rsquo;t have access to this page.</p>
+      <Link className='text-link' href='/'>
+        Return home
+      </Link>
+    </main>
   );
 };
 

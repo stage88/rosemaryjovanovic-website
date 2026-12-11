@@ -1,120 +1,141 @@
 'use client';
 
-import Link from 'next/link';
-import React, { useState, useEffect } from 'react';
-import useSiteMetadata from '../hooks/useSiteMetadata';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { siteMetadata } from '@/hooks/useSiteMetadata';
 import ModeToggle from './mode-toggle';
 
-const navLinks = [
-  { href: '#about', label: 'About Me' },
-  { href: '#services', label: 'Services' },
-  { href: '#calm-space', label: 'Calm Space' },
-  { href: '#ymhfa', label: 'YMHFA Courses' },
-  { href: '#contact', label: 'Contact' },
+const links = [
+  ['about', 'About'],
+  ['services', 'Services'],
+  ['ymhfa', 'Courses'],
+  ['calm-space', 'Calm Space'],
+  ['contact', 'Contact'],
 ];
 
-const Header: React.FC = () => {
-  const { name } = useSiteMetadata();
-  const [menuOpen, setMenuOpen] = useState(false);
+export default function Header() {
+  const onHomePage = usePathname() === '/';
+  const sectionPrefix = onHomePage ? '#' : '/#';
+  const [active, setActive] = useState('');
+  const [open, setOpen] = useState(false);
+  const navigation = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
-  const closeMenu = () => setMenuOpen(false);
-
-  // While the mobile menu is open: lock body scroll, close on Escape,
-  // and close automatically if the viewport grows back to desktop width.
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!onHomePage) return;
+    const sections = Array.from(document.querySelectorAll('main section[id]')).reverse();
 
-    document.body.style.overflow = 'hidden';
+    function updateSection() {
+      const atEnd =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = sections.find(
+        section => section.getBoundingClientRect().top <= Math.max(106, window.innerHeight * 0.32)
+      );
+      setActive(atEnd ? 'contact' : (current?.id ?? ''));
+    }
 
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+    // Some browsers keep a smooth anchor scroll running over wheel input.
+    // Only interrupt a link journey, never an ordinary touch or wheel scroll.
+    let navigating = false;
+    const onClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element && event.target.closest('a');
+      navigating = !!link && !!link.hash && link.pathname === location.pathname;
     };
-    const handleResize = () => {
-      if (window.innerWidth > 1100) setMenuOpen(false);
+    const finish = () => {
+      navigating = false;
     };
-    window.addEventListener('keydown', handleKey);
-    window.addEventListener('resize', handleResize);
+    const interrupt = () => {
+      if (navigating) window.scrollTo({ top: window.scrollY, behavior: 'instant' });
+      finish();
+    };
 
+    updateSection();
+    document.addEventListener('click', onClick);
+    document.addEventListener('scrollend', finish);
+    window.addEventListener('wheel', interrupt, { passive: true });
+    window.addEventListener('touchstart', interrupt, { passive: true });
+    window.addEventListener('keydown', interrupt);
+    window.addEventListener('scroll', updateSection, { passive: true });
+    window.addEventListener('resize', updateSection);
     return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKey);
-      window.removeEventListener('resize', handleResize);
+      document.removeEventListener('click', onClick);
+      document.removeEventListener('scrollend', finish);
+      window.removeEventListener('wheel', interrupt);
+      window.removeEventListener('touchstart', interrupt);
+      window.removeEventListener('keydown', interrupt);
+      window.removeEventListener('scroll', updateSection);
+      window.removeEventListener('resize', updateSection);
     };
-  }, [menuOpen]);
+  }, [onHomePage]);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia('(min-width: 960px)');
+    const close = () => setOpen(false);
+    const closeOutside = (event: Event) => {
+      if (event.target instanceof Node && !navigation.current?.contains(event.target)) close();
+    };
+    desktop.addEventListener('change', close);
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    return () => {
+      desktop.removeEventListener('change', close);
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+    };
+  }, [open]);
 
   return (
-    <>
-      <header className="site-header">
-        <div className="container header-container">
-          <Link href="/" className="logo" onClick={closeMenu}>
-            <span className="logo-name">{name}</span>
-            <span className="logo-tagline">Registered Psychologist & Instructor</span>
-          </Link>
-
-          <nav className="nav-desktop">
-            <ul className="nav-menu">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="header-actions">
-            <ModeToggle />
-
-            <div className="nav-cta">
-              <a href="#contact" className="btn btn-primary header-cta">
-                Get in Touch
-              </a>
-            </div>
-
-            <button
-              type="button"
-              className={`nav-toggle ${menuOpen ? 'is-open' : ''}`}
-              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-nav"
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              <span />
-              <span />
-              <span />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Slide-down navigation for small screens */}
-      <nav
-        id="mobile-nav"
-        className={`mobile-nav ${menuOpen ? 'is-open' : ''}`}
-        aria-hidden={!menuOpen}
-      >
-        <ul className="mobile-nav-menu">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} onClick={closeMenu}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
-        <div className="mobile-nav-theme">
-          <span>Theme</span>
-          <ModeToggle />
-        </div>
-        <a href="#contact" className="btn btn-primary" onClick={closeMenu}>
-          Get in Touch
+    <header className='site-header'>
+      <div className='container header-layout'>
+        <a href={sectionPrefix + 'top'} className='brand' onClick={() => setOpen(false)}>
+          <img src='/images/rosemary.svg' alt='' width='46' height='59' />
+          <span>
+            {siteMetadata.name}
+            <span className='profession'>Registered psychologist</span>
+          </span>
         </a>
-      </nav>
-
-      <div
-        className={`mobile-nav-overlay ${menuOpen ? 'is-open' : ''}`}
-        onClick={closeMenu}
-        aria-hidden="true"
-      />
-    </>
+        <div
+          className='navigation'
+          ref={navigation}
+          onKeyDown={event => {
+            if (open && event.key === 'Escape') {
+              setOpen(false);
+              toggle.current?.focus();
+            }
+          }}>
+          <button
+            ref={toggle}
+            type='button'
+            className='nav-toggle'
+            aria-expanded={open}
+            aria-controls='site-nav'
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen(!open)}>
+            <svg
+              width='24'
+              height='24'
+              viewBox='0 0 24 24'
+              stroke='currentColor'
+              strokeWidth='1.5'
+              aria-hidden='true'>
+              <path d={open ? 'M4 4l16 16M4 20 20 4' : 'M1 6h22M1 12h22M1 18h22'} />
+            </svg>
+          </button>
+          <nav id='site-nav' aria-label='Main' className={open ? 'open' : ''}>
+            {links.map(([id, label]) => (
+              <a
+                key={id}
+                aria-current={onHomePage && active === id ? 'location' : undefined}
+                href={sectionPrefix + id}
+                onClick={() => setOpen(false)}>
+                {label}
+              </a>
+            ))}
+            <ModeToggle />
+          </nav>
+        </div>
+      </div>
+    </header>
   );
-};
-
-export default Header;
+}

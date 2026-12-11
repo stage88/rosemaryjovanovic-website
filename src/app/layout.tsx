@@ -10,7 +10,14 @@ import useSiteMetadata, { siteMetadata } from '@/hooks/useSiteMetadata';
 
 // Runs synchronously during HTML parsing — sets the theme class on <html>
 // before any content paints, eliminating the flash of the wrong theme.
-const themeInitScript = `(function(){try{var k='rj-ui-theme';var t=localStorage.getItem(k);var s=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var c=(t==='dark'||t==='light')?t:s;document.documentElement.classList.add(c);}catch(e){}})();`;
+const themeInitScript = `(function(){
+  var theme;
+  try { theme = localStorage.getItem('rj-ui-theme'); } catch {}
+  if (theme !== 'dark' && theme !== 'light') {
+    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.classList.add(theme);
+})();`;
 
 const site = siteMetadata;
 
@@ -25,13 +32,13 @@ export const metadata: Metadata = {
     'Depression Support Gold Coast',
     'Anxiety Therapy Gold Coast',
     'Stress Management Psychologist',
-    'Trauma Counseling Gold Coast',
+    'Trauma Counselling Gold Coast',
     'PTSD Recovery Gold Coast',
-    'Grief Counseling Gold Coast',
+    'Grief Counselling Gold Coast',
     'Adolescent Psychologist Gold Coast',
     'Youth Mental Health First Aid',
     'YMHFA Instructor Gold Coast',
-    'Mental Health Courses Gold Coast'
+    'Mental Health Courses Gold Coast',
   ],
   authors: [{ name: site.author, url: site.authorUrl }],
   creator: site.author,
@@ -43,8 +50,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: site.siteImage,
-        width: 800,
-        height: 800,
+        width: 680,
+        height: 680,
         alt: site.title,
       },
     ],
@@ -59,8 +66,11 @@ export const metadata: Metadata = {
     images: [site.siteImage],
   },
   icons: {
-    icon: '/favicon.ico',
-    apple: '/favicon.ico',
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/images/favicon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
   },
   alternates: {
     canonical: site.siteUrl,
@@ -69,18 +79,16 @@ export const metadata: Metadata = {
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { gtmId } = useSiteMetadata();
-  
+
   return (
-    <html suppressHydrationWarning={true} className='scroll-smooth!' lang='en'>
+    <html suppressHydrationWarning={true} lang='en-AU'>
       <GoogleTagManager gtmId={gtmId} />
 
-      <body>
+      <body id='top'>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <ThemeProvider>
-          <div>
-            <Header />
-            <div id='main'>{children}</div>
-          </div>
+          <Header />
+          {children}
         </ThemeProvider>
       </body>
     </html>
