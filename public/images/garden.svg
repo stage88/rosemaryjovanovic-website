@@ -102,4 +102,11 @@
     <use href="#grass" transform="translate(1497 600) scale(1.5)"/>
     <use href="#grass" transform="translate(1582 600) scale(1.95)"/>
   </g>
+  <!-- Continue the water and reeds below the initial phone viewport. -->
+  <g id="pond-edge">
+    <path fill="#c2d6cb" d="M0 0h1600v260H0Z"/>
+    <path fill="#9eb9ac" d="M0 0h744L528 24l133 20-189 32 324 38-262 31 141 21-182 27 292 67H0ZM1600 0H922l201 25-156 22 193 36-255 42 153 22-120 19 193 35-277 59h746Z"/>
+    <path fill="none" stroke="#f6f6e9" stroke-width="4" stroke-linecap="round" opacity=".7" d="M704 32h163m-282 38h101m195 15h144M735 137h202m-338 42h92m233 36h116"/>
+    <path fill="#55745f" d="M0 0h382Q261 42 174 114T0 222ZM1600 0h-317q100 67 174 80t143 71Z"/>
+  </g>
 </svg>

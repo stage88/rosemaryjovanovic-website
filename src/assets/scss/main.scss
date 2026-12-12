@@ -282,6 +282,25 @@ p + .text-link {
   .nav-toggle {
     display: grid;
     margin-right: -0.5rem;
+
+    path {
+      transform-origin: center;
+      transform-box: fill-box;
+      transition:
+        transform var(--fade),
+        opacity var(--fade);
+    }
+    &[aria-expanded='true'] {
+      path:first-child {
+        transform: translateY(6px) rotate(45deg);
+      }
+      path:nth-child(2) {
+        opacity: 0;
+      }
+      path:last-child {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+    }
   }
 
   .navigation nav {
@@ -300,6 +319,13 @@ p + .text-link {
     transition:
       visibility var(--fade),
       opacity var(--fade);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-duration: 160ms;
+      &.open {
+        transition-duration: 240ms;
+      }
+    }
 
     &.open {
       visibility: visible;
@@ -492,9 +518,12 @@ section[id] {
 
 // Breathing guide
 .calm {
+  --pond-depth: 0px;
   background: var(--wash);
   position: relative;
   isolation: isolate;
+  overflow: clip;
+  padding-bottom: var(--pond-depth);
 }
 
 .calm-layout {
@@ -697,7 +726,10 @@ section[id] {
 
 @media (width < 760px) {
   :root {
-    --gutter: clamp(1.25rem, 6vw, 2.75rem);
+    --gutter: clamp(20px, 6vw, 2.75rem);
+  }
+  main {
+    overflow-wrap: anywhere;
   }
   body {
     font-size: 1.125rem;
@@ -707,7 +739,7 @@ section[id] {
     gap: 0.45rem;
   }
   .brand img {
-    width: 2.1rem;
+    width: min(2.1rem, 11vw);
     height: auto;
   }
   .profession {
@@ -769,7 +801,11 @@ section[id] {
     text-align: left;
   }
   .service {
+    flex-wrap: wrap;
     gap: 0.85rem;
+    div {
+      flex: 1 1 11rem;
+    }
     svg {
       width: 2.8rem;
     }
@@ -794,6 +830,17 @@ section[id] {
     flex-direction: column;
     align-items: start;
   }
+  .social-links,
+  .controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .exercise {
+    grid-template-columns: 100%;
+  }
+  .guide {
+    max-width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -811,12 +858,34 @@ section[id] {
   }
 }
 
-// Use the remaining viewport below the sticky header. Let larger text expand it.
+// Keep the guide still as the browser bars retract. Only the extra water
+// below the guide occupies the difference between the two viewport sizes.
 @media (width <= 1366px), (pointer: coarse) {
+  .calm {
+    --pond-depth: calc(100lvh - 100svh);
+  }
   .calm-layout {
     min-height: calc(100vh - var(--header));
-    min-height: calc(100dvh - var(--header));
+    min-height: calc(100svh - var(--header));
     align-content: center;
+  }
+}
+
+// Leave a little of the garden behind the sticky header on touch screens.
+// Nearby scroll positions should not reveal a strip of the previous section.
+@media (pointer: coarse) {
+  #calm-space {
+    padding-top: 3rem;
+    scroll-margin-top: calc(var(--header) - 3rem);
+  }
+}
+
+// On iPhone, the area below the floating toolbar is still visible.
+@supports (-webkit-touch-callout: none) {
+  @media (width < 760px) and (orientation: portrait) and (display-mode: browser) {
+    .calm {
+      --pond-depth: max(6.25rem, 100lvh - 100svh);
+    }
   }
 }
 
@@ -824,10 +893,10 @@ section[id] {
   .calm-layout {
     grid-template-columns: 100%;
     width: min(31rem, 100% - 2 * var(--gutter));
-    padding-top: clamp(1rem, 4dvh, 3rem);
-    padding-bottom: clamp(7rem, 16dvh, 13rem);
+    padding-top: clamp(1rem, 4svh, 3rem);
+    padding-bottom: clamp(7rem, 16svh, 13rem);
     text-align: center;
-    gap: clamp(0.6rem, 2dvh, 1.75rem);
+    gap: clamp(0.6rem, 2svh, 1.75rem);
     p {
       margin: 1rem auto 0.65rem;
     }
@@ -836,14 +905,14 @@ section[id] {
     justify-content: center;
   }
   .garden {
-    height: clamp(10rem, 25dvh, 22rem);
+    height: clamp(10rem, 25svh, 22rem);
   }
   .dark .garden::before {
     bottom: 30%;
     width: clamp(1.25rem, 4.5vw, 2.7rem);
   }
   .guide {
-    width: clamp(11.75rem, 25dvh, 18rem);
+    width: clamp(11.75rem, 25svh, 18rem);
     font-size: clamp(1.45rem, 4vw, 1.625rem);
   }
   .exercise {
@@ -876,10 +945,10 @@ section[id] {
 // Keep the pond in view when browser controls shorten a landscape tablet.
 @media (orientation: landscape) and (width >= 760px) and (660px <= height < 820px) {
   .calm-layout {
-    padding-block: 5dvh 17dvh;
+    padding-block: 5svh 17svh;
   }
   .garden {
-    height: min(37.5vw, 46dvh);
+    height: min(37.5vw, 46svh);
   }
 }
 
@@ -932,7 +1001,7 @@ section[id] {
   .calm-layout {
     grid-template-columns: 49% 44%;
     width: 76%;
-    padding-block: 0.25rem min(12dvh, 4.25rem);
+    padding-block: 0.25rem min(12svh, 4.25rem);
     text-align: left;
     gap: 0;
     p {
@@ -947,9 +1016,9 @@ section[id] {
     padding-top: 1rem;
   }
   .guide {
-    width: clamp(7.5rem, 37dvh, 8.5rem);
+    width: clamp(7.5rem, 37svh, 8.5rem);
   }
   .garden {
-    height: min(32dvh, 8rem);
+    height: min(32svh, 8rem);
   }
 }

@@ -12,6 +12,24 @@ export default function Garden({ quiet }: { quiet: boolean }) {
       aria-hidden='true'
       data-visible={visible}
       data-quiet={quiet}>
+      <div className='garden-landscape'>
+        <svg viewBox='0 0 1600 600' preserveAspectRatio='none' focusable='false'>
+          <use href={garden + '#pond'} />
+          <use className='reflections' href={garden + '#reflections'} />
+          <use className='pines' href={garden + '#pines'} />
+          <use href={garden + '#bank'} />
+          <use className='near-lilies' href={garden + '#near-lilies'} />
+          <use className='far-lilies' href={garden + '#far-lilies'} />
+          <use href={garden + '#reeds'} />
+        </svg>
+        <svg
+          className='pond-edge'
+          viewBox='0 0 1600 260'
+          preserveAspectRatio='none'
+          focusable='false'>
+          <use href={garden + '#pond-edge'} />
+        </svg>
+      </div>
       <svg viewBox='0 0 1600 600' preserveAspectRatio='none' focusable='false'>
         <defs>
           <radialGradient id='amber'>
@@ -24,16 +42,6 @@ export default function Garden({ quiet }: { quiet: boolean }) {
             <circle r='2.3' fill='#fff5b8' />
           </g>
         </defs>
-
-        <g className='garden-landscape'>
-          <use href={garden + '#pond'} />
-          <use className='reflections' href={garden + '#reflections'} />
-          <use className='pines' href={garden + '#pines'} />
-          <use href={garden + '#bank'} />
-          <use className='near-lilies' href={garden + '#near-lilies'} />
-          <use className='far-lilies' href={garden + '#far-lilies'} />
-          <use href={garden + '#reeds'} />
-        </g>
 
         <g transform='translate(1326 388)' className='lantern'>
           <circle r='63' fill='url(#amber)' />

@@ -14,6 +14,8 @@
 
 .garden {
   z-index: -1;
+  bottom: var(--pond-depth);
+  overflow: visible;
   height: clamp(19rem, 37.5vw, 42rem);
 
   svg {
@@ -21,6 +23,25 @@
     display: block;
     width: 100%;
     height: 100%;
+  }
+
+  // Shade both parts of the pond together, keeping the lights above the water.
+  .garden-landscape {
+    position: absolute;
+    inset: 0;
+  }
+
+  .pond-edge {
+    height: var(--pond-depth);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--pond-depth);
+    background: var(--paper);
+    mask-image: linear-gradient(transparent, #0002 28%, #000b 72%, black);
   }
 
   .lantern {
